@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vyom Creation | Creative Designer & Scriptwriter</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        vyom: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar for chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                        <span class="text-white font-extrabold text-lg">V</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white">Vyom <span class="text-indigo-400">Creation</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#services" class="hover:text-white transition-colors">Services</a>
+                    <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+                    <a href="#about" class="hover:text-white transition-colors">About</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </nav>
+
+                <!-- Quick Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openDM()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-all shadow-lg shadow-indigo-600/25 active:scale-95">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span class="hidden sm:inline">DM Me</span>
+                    </button>
+                    <a href="https://wa.me/+91 7821980364?text=Hi%20Vyom%20Creation!%20I%20saw%20your%20work%20profile%20and%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-lg shadow-emerald-600/20 active:scale-95" title="Chat on WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] sm:w-[800px] h-[300px] bg-indigo-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-700/80 text-indigo-300 text-xs sm:text-sm font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Available for Freelance Projects
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                Turning Ideas Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">Eye-Catching Visuals</span> & Engaging Stories
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-10">
+                Welcome to <strong class="text-slate-200">Vyom Creation</strong>. I design custom banners, posters, postcards, and invitation cards—and craft original stories and scripts for creators, brands, and events.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openDM()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-xl shadow-indigo-600/30 active:scale-95">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Start a Live DM
+                </button>
+                <a href="https://wa.me/+91 7821980364?text=Hi%20Vyom%20Creation!%20I%20would%20like%20to%20work%20with%20you." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold transition-all shadow-xl shadow-emerald-600/20 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    WhatsApp Me
+                </a>
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold transition-all active:scale-95">
+                    <i class="fa-solid fa-envelope"></i>
+                    Custom Mail
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 sm:py-24 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2">What I Do</h2>
+                <p class="text-3xl sm:text-4xl font-bold text-white">Creative Services Under One Roof</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-panorama"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Banners & Posters</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">High-impact promotional banners, event posters, and social media visuals designed to grab attention instantly.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-purple-500/50 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Invitations & Postcards</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Custom digital and print-ready invitation cards and postcards for weddings, birthdays, launches, and special occasions.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-pink-500/50 transition-all group md:col-span-2 lg:col-span-1">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Stories & Scripts</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Original stories, short-form reel scripts, YouTube scripts, and natural dialogue crafted with strong hooks and pacing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <h2 class="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2">Selected Work</h2>
+                    <p class="text-3xl sm:text-4xl font-bold text-white">Portfolio Highlights</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterPortfolio('all')" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-indigo-600 text-white transition-all">All</button>
+                    <button onclick="filterPortfolio('design')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Design</button>
+                    <button onclick="filterPortfolio('writing')" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Writing</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                <!-- Item 1 -->
+                <div class="portfolio-item design rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://placehold.co/600x450/312e81/e0e7ff?text=Event+Poster+Design" alt="Event Poster Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-indigo-300 backdrop-blur-sm">Poster</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-lg mb-1">Music Night Promo Poster</h3>
+                        <p class="text-slate-400 text-sm">Bold typography and vibrant layout created for social media and print promotion.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item design rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://placehold.co/600x450/4c1d95/f3e8ff?text=Wedding+Invitation+Card" alt="Wedding Invitation Card" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-purple-300 backdrop-blur-sm">Invitation</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-lg mb-1">Elegant Invitation Suite</h3>
+                        <p class="text-slate-400 text-sm">Digital and print-ready invitation card designed for effortless WhatsApp sharing.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item writing rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://placehold.co/600x450/831843/fce7f3?text=Short+Film+Script" alt="Short Film Script" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-pink-300 backdrop-blur-sm">Script</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-lg mb-1">60-Sec Creator Reel Script</h3>
+                        <p class="text-slate-400 text-sm">High-retention storytelling script with visual cues and a punchy opening hook.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item design rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://placehold.co/600x450/0f172a/818cf8?text=Web+Banner+Design" alt="Web Banner Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-indigo-300 backdrop-blur-sm">Banner</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-lg mb-1">Brand Launch Banner</h3>
+                        <p class="text-slate-400 text-sm">Clean promotional banner optimized for YouTube, websites, and online campaigns.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item design rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://placehold.co/600x450/1e293b/cbd5e1?text=Custom+Postcard" alt="Custom Postcard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-purple-300 backdrop-blur-sm">Postcard</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-lg mb-1">Minimalist Brand Postcard</h3>
+                        <p class="text-slate-400 text-sm">Front-and-back thank you postcard crafted for small businesses and events.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item writing rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 group">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://placehold.co/600x450/4c0519/fda4af?text=Original+Short+Story" alt="Original Short Story" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/80 text-pink-300 backdrop-blur-sm">Story</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-white text-lg mb-1">Original Short Story Series</h3>
+                        <p class="text-slate-400 text-sm">Character-driven narrative writing tailored for digital readers and audio narration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-20 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-3">About Vyom Creation</h2>
+            <p class="text-2xl sm:text-3xl font-bold text-white mb-6">Simple Process. Creative Results.</p>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+                I am a creative freelancer who helps brands, creators, and event hosts turn ideas into eye-catching visuals and engaging stories. Whether you need a striking banner or invitation card to promote your next event, or a sharp script to bring a concept to life, I focus on clear communication, reliable delivery, and work that fits your exact vision.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-400">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800"><i class="fa-solid fa-check text-emerald-400"></i> Fast Turnaround</span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800"><i class="fa-solid fa-check text-emerald-400"></i> Friendly Communication</span>
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800"><i class="fa-solid fa-check text-emerald-400"></i> Custom Designs & Scripts</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Custom Mail Section -->
+    <section id="contact" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <!-- Contact Info & Direct Channels -->
+                <div>
+                    <h2 class="text-indigo-400 font-semibold text-sm uppercase tracking-wider mb-2">Get In Touch</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-white mb-4">Let's Work Together</h3>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        Have a poster, banner, invitation card, or script in mind? Reach out via the built-in DM chat, WhatsApp, or send a custom email right from here.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- DM Card -->
+                        <button onclick="openDM()" class="w-full text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-500/60 transition-all flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white">Direct Message (In-App DM)</div>
+                                <div class="text-sm text-slate-400">Open instant chat right on this website</div>
+                            </div>
+                        </button>
+
+                        <!-- WhatsApp Card -->
+                        <a href="https://wa.me/+91 7821980364?text=Hi%20Vyom%20Creation!%20I%20want%20to%20inquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="w-full p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 transition-all flex items-center gap-4 group">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-white">WhatsApp Direct</div>
+                                <div class="text-sm text-slate-400">+91 99999 99999 (Replace with your number)</div>
+                            </div>
+                        </a>
+
+                        <!-- Email Card -->
+                        <div class="w-full p-5 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <div class="w-12 h-12 shrink-0 rounded-xl bg-purple-600/20 text-purple-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-white">Custom Mail</div>
+                                    <div class="text-sm text-slate-400 truncate" id="email-text">vyomcreation5569@gmail.com</div>
+                                </div>
+                            </div>
+                            <button onclick="copyEmail()" class="shrink-0 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Email Composer Form -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl">
+                    <h4 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-indigo-400"></i>
+                        Send a Custom Mail
+                    </h4>
+                    <p class="text-sm text-slate-400 mb-6">Fill in your details and message. You can send it directly via your email app or copy it cleanly.</p>
+
+                    <form id="custom-mail-form" onsubmit="handleCustomMail(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name</label>
+                                <input type="text" id="mail-name" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Email</label>
+                                <input type="email" id="mail-sender" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Service Needed</label>
+                            <select id="mail-service" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                                <option value="Banner / Poster Design">Banner / Poster Design</option>
+                                <option value="Invitation Card / Postcard">Invitation Card / Postcard</option>
+                                <option value="Story / Script Writing">Story / Script Writing</option>
+                                <option value="Custom Project">Custom Project</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Message / Project Details</label>
+                            <textarea id="mail-message" rows="4" required placeholder="Tell me about your idea, timeline, and budget..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-lg shadow-indigo-600/25 active:scale-[0.98]">
+                            Send Custom Mail
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-800/80 text-center text-sm text-slate-500">
+        <p>&copy; <span id="year"></span> <strong class="text-slate-300">Vyom Creation</strong>. All rights reserved.</p>
+    </footer>
+
+    <!-- Floating Action Buttons (Mobile & Desktop) -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <a href="https://wa.me/+91 7821980364?text=Hi%20Vyom%20Creation!" target="_blank" rel="noopener noreferrer" class="w-13 h-13 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-xl shadow-emerald-500/30 flex items-center justify-center transition-transform hover:scale-110" title="WhatsApp Vyom Creation">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+        <button onclick="openDM()" class="w-13 h-13 p-3.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center transition-transform hover:scale-110" title="Open DM Chat">
+            <i class="fa-solid fa-comment-dots text-xl"></i>
+        </button>
+    </div>
+
+    <!-- In-App Direct Message (DM) Drawer / Modal -->
+    <div id="dm-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeDM()" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+        <!-- Chat Panel -->
+        <div class="absolute bottom-0 right-0 sm:bottom-6 sm:right-6 w-full sm:w-[400px] h-[85vh] sm:h-[560px] bg-slate-900 border border-slate-700/80 sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-fade-in-up">
+            <!-- Header -->
+            <div class="px-5 py-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white">V</div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">Vyom Creation</div>
+                        <div class="text-xs text-emerald-400">Online • Direct Message</div>
+                    </div>
+                </div>
+                <button onclick="closeDM()" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="dm-messages" class="flex-1 p-4 space-y-3 overflow-y-auto chat-scroll bg-slate-900">
+                <!-- Initial Welcome Message -->
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shrink-0">V</div>
+                    <div class="bg-slate-800 text-slate-200 text-sm px-4 py-2.5 rounded-2xl rounded-tl-none max-w-[82%] leading-relaxed">
+                        Hey there! 👋 Welcome to <strong>Vyom Creation</strong>. Need a banner, poster, invitation card, or a script? Drop your message here!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Suggestion Chips -->
+            <div class="px-4 py-2 bg-slate-950/60 border-t border-slate-800/80 flex gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="sendQuickDM('I need a poster/banner design')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 transition-colors">Poster / Banner</button>
+                <button onclick="sendQuickDM('I need an invitation card')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700 transition-colors">Invitation Card</button>
+                <button onclick="sendQuickDM('I need a story or script')" class="shrink-0 text-xs px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-pink-300 border border-slate-700 transition-colors">Story / Script</button>
+            </div>
+
+            <!-- Input Area -->
+            <form onsubmit="handleDMSend(event)" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+                <input type="text" id="dm-input" placeholder="Type your message..." autocomplete="off" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm focus:outline-none focus:border-indigo-500">
+                <button type="submit" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center transition-colors shrink-0">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert()) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 border border-indigo-500/50 text-white text-sm font-medium shadow-2xl flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Done!</span>
+    </div>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Show custom toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Copy Email using execCommand for iframe compatibility
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Email copied: ' + email);
+        }
+
+        // Portfolio Filter
+        function filterPortfolio(category) {
+            const items = document.querySelectorAll('.portfolio-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            event.target.classList.remove('bg-slate-800', 'text-slate-300');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Custom Mail Handler (Opens user's email client with pre-filled details)
+        function handleCustomMail(e) {
+            e.preventDefault();
+            const name = document.getElementById('mail-name').value.trim();
+            const sender = document.getElementById('mail-sender').value.trim();
+            const service = document.getElementById('mail-service').value;
+            const message = document.getElementById('mail-message').value.trim();
+
+            const subject = encodeURIComponent(`New Inquiry: ${service} - from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${sender}\nService: ${service}\n\nProject Details:\n${message}`);
+
+            window.location.href = `mailto:vyomcreation5569@gmail.com?subject=${subject}&body=${body}`;
+            showToast('Opening your email app with your custom mail...');
+            e.target.reset();
+        }
+
+        // DM Drawer Controls
+        function openDM() {
+            document.getElementById('dm-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('dm-input').focus(), 100);
+        }
+
+        function closeDM() {
+            document.getElementById('dm-modal').classList.add('hidden');
+        }
+
+        function appendMessage(text, isUser = false) {
+            const container = document.getElementById('dm-messages');
+            const wrapper = document.createElement('div');
+            wrapper.className = isUser ? 'flex justify-end' : 'flex items-start gap-2.5';
+
+            if (isUser) {
+                wrapper.innerHTML = `<div class="bg-indigo-600 text-white text-sm px-4 py-2.5 rounded-2xl rounded-tr-none max-w-[82%] leading-relaxed">${escapeHtml(text)}</div>`;
+            } else {
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white shrink-0">V</div>
+                    <div class="bg-slate-800 text-slate-200 text-sm px-4 py-2.5 rounded-2xl rounded-tl-none max-w-[82%] leading-relaxed">${text}</div>
+                `;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function sendQuickDM(text) {
+            document.getElementById('dm-input').value = text;
+            handleDMSend(new Event('submit'));
+        }
+
+        function handleDMSend(e) {
+            e.preventDefault();
+            const input = document.getElementById('dm-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage(text, true);
+            input.value = '';
+
+            // Friendly automated reply
+            setTimeout(() => {
+                const encodedText = encodeURIComponent(`Hi Vyom Creation! ${text}`);
+                appendMessage(`Thanks for messaging <strong>Vyom Creation</strong>! I've noted your request. For an even faster response, you can continue this chat on <a href="https://wa.me/+91 7821980364?text=${encodedText}" target="_blank" class="text-emerald-400 underline font-medium">WhatsApp</a>.`);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
